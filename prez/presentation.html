@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Защита проекта JDM Parts Sales IS</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e24;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            box-sizing: border-box;
+            text-align: center;
+            background: linear-gradient(135deg, #2b2b36 0%, #1e1e24 100%);
+        }
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 { font-size: 3rem; color: #4fc3f7; margin-bottom: 20px; text-shadow: 0 0 10px rgba(79, 195, 247, 0.3); }
+        h2 { font-size: 2.2rem; color: #81c784; margin-bottom: 30px; }
+        p { font-size: 1.5rem; line-height: 1.6; max-width: 900px; color: #e0e0e0; }
+        ul { text-align: left; font-size: 1.4rem; line-height: 1.8; max-width: 800px; color: #e0e0e0; }
+        li { margin-bottom: 15px; }
+        .highlight { color: #ffb74d; font-weight: bold; }
+        .code-block {
+            background: #111;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #a5d6a7;
+            font-size: 1.2rem;
+            border-left: 5px solid #4fc3f7;
+            margin-top: 20px;
+        }
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            font-size: 1rem;
+            color: #666;
+        }
+        img { max-width: 80%; max-height: 50vh; border-radius: 10px; border: 2px solid #4fc3f7; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+<div class="slide-container">
+
+    <!-- Слайд 1 -->
+    <div class="slide active">
+        <h1>ИС отдела продаж интернет-магазина запчастей из Японии</h1>
+        <h2>JDM Parts Sales IS</h2>
+        <p>Защита учебного проекта</p>
+        <p style="font-size: 1.2rem; color: #aaa; margin-top: 40px;">Выполнил: Пархоменко <br>Роль: Архитектор, Backend, Frontend</p>
+    </div>
+
+    <!-- Слайд 2 -->
+    <div class="slide">
+        <h2>Цель и задачи проекта</h2>
+        <ul>
+            <li><span class="highlight">Цель:</span> Автоматизация работы отдела продаж магазина запчастей.</li>
+            <li><span class="highlight">Задачи:</span>
+                <ul>
+                    <li>Разработать структуру базы данных (клиенты, товары, заказы).</li>
+                    <li>Написать серверную логику на Python.</li>
+                    <li>Спроектировать физическую архитектуру сети (офис + серверная).</li>
+                    <li>Подготовить репозиторий Git и документацию (ТЗ, README).</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Слайд 3 -->
+    <div class="slide">
+        <h2>Стек технологий</h2>
+        <ul>
+            <li><span class="highlight">Язык:</span> Python 3</li>
+            <li><span class="highlight">База данных:</span> SQLite (встроенная, не требует отдельного сервера)</li>
+            <li><span class="highlight">Контроль версий:</span> Git + GitHub</li>
+            <li><span class="highlight">Документация:</span> Markdown, Draw.io</li>
+        </ul>
+        <p>Выбор Python и SQLite обусловлен необходимостью быстрого создания работающего прототипа с минимальными настройками окружения.</p>
+    </div>
+
+    <!-- Слайд 4 -->
+    <div class="slide">
+        <h2>Структура базы данных</h2>
+        <ul>
+            <li><span class="highlight">Таблица clients:</span> ID, ФИО, телефон, email.</li>
+            <li><span class="highlight">Таблица parts:</span> ID, название, артикул, цена, остатки на складе в Японии и РФ.</li>
+            <li><span class="highlight">Таблица orders:</span> ID, ID клиента, ID запчасти, статус заказа (например, "Ожидает доставки").</li>
+        </ul>
+        <p style="font-size: 1.2rem;">Связи реализованы через Foreign Keys (внешние ключи).</p>
+    </div>
+
+    <!-- Слайд 5 -->
+    <div class="slide">
+        <h2>Демонстрация работы</h2>
+        <div class="code-block">
+            🚀 Запуск ИС отдела продаж JDM Parts...<br>
+            ✅ База данных успешно инициализирована.<br>
+            ✅ Тестовые данные успешно добавлены.<br>
+            --- 📋 СПИСОК ТЕКУЩИХ ЗАКАЗОВ ---<br>
+            Клиент: Иван Иванов | Товар: Двигатель Toyota 2JZ-GTE | Цена: 250000.0 руб. | Статус: Ожидает доставки из Японии
+        </div>
+        <p style="margin-top: 20px;">Скрипт создает БД, наполняет ее тестовыми данными и выводит результат с помощью SQL-запроса (JOIN).</p>
+    </div>
+
+    <!-- Слайд 6 -->
+    <div class="slide">
+        <h2>Физическая архитектура</h2>
+        <p>Схема распределения оборудования по этажам:</p>
+        <!-- Убедись, что картинка лежит в той же папке, что и этот HTML-файл, и называется Диаграмма.png -->
+        <img src="Диаграмма.png" alt="Физическая диаграмма">
+    </div>
+
+    <!-- Слайд 7 -->
+    <div class="slide">
+        <h2>Работа с Git (Командная разработка)</h2>
+        <ul>
+            <li>Создан главный репозиторий на GitHub.</li>
+            <li>Созданы отдельные ветки для каждого участника (feature/nn1, feature/nn2 и т.д.).</li>
+            <li>В ветке <span class="highlight">feature/kirill-p</span> реализован весь backend и frontend.</li>
+            <li>Все изменения слиты в ветку <span class="highlight">main</span> через Pull Requests.</li>
+            <li>Решен конфликт слияния (Merge Conflict) в файле README.md.</li>
+        </ul>
+    </div>
+
+    <!-- Слайд 8 -->
+    <div class="slide">
+        <h1>Спасибо за внимание!</h1>
+        <h2>Проект готов к эксплуатации</h2>
+        <p>Ссылка на репозиторий: <br>
+        <a href="https://github.com/Onimbus/jdm-parts-sales-is" target="_blank" style="color: #4fc3f7;">github.com/Onimbus/jdm-parts-sales-is</a></p>
+        <p style="font-size: 1rem; color: #888; margin-top: 50px;">Нажмите Стрелку Влево, чтобы вернуться назад.</p>
+    </div>
+
+</div>
+
+<div class="controls">
+    Управление: ← → или Пробел
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            showSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft') {
+            showSlide(currentSlide - 1);
+        }
+    });
+</script>
+
+</body>
+</html>
